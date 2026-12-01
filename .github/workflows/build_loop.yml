@@ -6,7 +6,7 @@ on:
 env:
   GH_PAT: ${{ secrets.GH_PAT }}
   UPSTREAM_REPO: LoopKit/LoopWorkspace
-  UPSTREAM_BRANCH: ${{ github.ref_name }} # branch on upstream repository to sync from (replace with specific branch name if needed)
+  UPSTREAM_BRANCH: next-dev
   TARGET_BRANCH: ${{ github.ref_name }} # target branch on fork to be kept in sync
 
 jobs:
@@ -92,7 +92,7 @@ jobs:
 
       # This syncs any target branch to upstream branch of the same name
       - name: Sync upstream changes
-        if: ${{ false }}
+        if: ${{ steps.workflow-permission.outputs.has_permission == 'true' && vars.SCHEDULED_SYNC != 'false' && github.repository_owner != 'LoopKit' }}
         id: sync
         uses: aormsby/Fork-Sync-With-Upstream-action@v3.4.2
         with:
@@ -187,7 +187,7 @@ jobs:
           if $(ls ./patches/* &> /dev/null); then
           git apply ./patches/* --allow-empty -v --whitespace=fix
           fi
-          curl -fL https://raw.githubusercontent.com/loopandlearn/customization/0671e6dbdd47663721c770727a1d988d5b1ca1d6/profiles/nextdev_profiles.patch -o /tmp/profiles.patch
+          curl -fL https://raw.githubusercontent.com/loopandlearn/customization/da3e2c802ca8653bc7fb04bee759629353022f5d/profiles/nextdev_profiles.patch -o /tmp/profiles.patch
           git apply --check --whitespace=nowarn /tmp/profiles.patch
           git apply --whitespace=nowarn /tmp/profiles.patch
 
