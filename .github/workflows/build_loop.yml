@@ -10,7 +10,7 @@ on:
 env:
   GH_PAT: ${{ secrets.GH_PAT }}
   UPSTREAM_REPO: LoopKit/LoopWorkspace
-  UPSTREAM_BRANCH: ${{ github.ref_name }} # branch on upstream repository to sync from (replace with specific branch name if needed)
+  UPSTREAM_BRANCH: dev
   TARGET_BRANCH: ${{ github.ref_name }} # target branch on fork to be kept in sync
   FASTLANE_SKIP_UPDATE_CHECK: true
 
@@ -220,6 +220,10 @@ jobs:
           fi
 
           # Submodule Loop patches:
+          curl -fL https://github.com/LoopKit/Loop/compare/70b68bf...af50c9a.patch -o /tmp/watch-context.patch
+          git apply --check --directory=Loop /tmp/watch-context.patch
+          git apply --directory=Loop /tmp/watch-context.patch
+
           # Template for customizing submodule Loop (changes Loop app name to "CustomLoop")
           # Remove the "#" sign from the beginning of the line below to activate:
           #curl https://github.com/loopnlearn/Loop/commit/d206432b024279ef710df462b20bd464cd9682d4.patch | git apply --directory=Loop -v --whitespace=fix
